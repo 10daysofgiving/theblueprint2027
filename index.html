@@ -50,7 +50,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 /* hero */
 .hero{position:relative;background:#020611}
 .hero-art{position:relative}
-.hero-art img{width:100%;height:auto;aspect-ratio:2000/720;object-fit:cover}
+.hero-art img{width:100%;height:auto;aspect-ratio:2000/680;object-fit:cover}
 .hero-art::after{content:"";position:absolute;inset:auto 0 0 0;height:12%;background:linear-gradient(transparent,#020611)}
 .hero-bar{position:relative;margin-top:-8px;z-index:2}
 .bar{background:linear-gradient(180deg,rgba(14,32,60,.92),rgba(8,18,36,.95));border:1px solid rgba(110,180,255,.28);border-radius:22px;padding:26px 28px;display:grid;grid-template-columns:1.3fr 1fr auto;gap:26px;align-items:center;box-shadow:0 30px 80px -30px rgba(31,139,255,.5)}
@@ -271,6 +271,21 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--dim);font-siz
 .modal .x{position:absolute;top:12px;right:16px;background:none;border:0;color:var(--muted);font-size:26px;cursor:pointer}
 @media (max-width:900px){.calls-grid{grid-template-columns:1fr}.srow{grid-template-columns:70px 1fr}.srow .tag{display:none}}
 
+
+/* who it's for */
+.who{padding:80px 0 70px;background:radial-gradient(ellipse 60% 60% at 50% 0%,rgba(31,139,255,.14),transparent 70%),var(--bg)}
+.who-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.persona{position:relative;border:1px solid var(--line);border-radius:18px;padding:24px 20px;background:linear-gradient(180deg,#0c1b33,#081224);transition:transform .2s,border-color .2s}
+.persona:hover{transform:translateY(-4px);border-color:rgba(92,200,255,.5)}
+.persona .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(31,139,255,.15);border:1px solid rgba(92,200,255,.35);color:var(--cyan);margin-bottom:16px}
+.persona .tag2{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+.persona h3{font-family:Oswald;text-transform:uppercase;font-size:24px;margin:4px 0 8px;line-height:1.05}
+.persona p{color:var(--muted);font-size:14.5px}
+.who-close{text-align:center;margin-top:34px;font-size:18px;font-weight:600}
+.who-close span{color:var(--cyan)}
+@media(max-width:900px){.who-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.who-grid{grid-template-columns:1fr}.persona{display:grid;grid-template-columns:44px 1fr;gap:4px 14px;padding:18px}.persona .ic{margin:0;grid-row:span 3}.persona h3{font-size:21px;margin:2px 0 4px}}
+
 /* mobile buy bar */
 .mbar{display:none}
 @media (max-width:900px){
@@ -307,7 +322,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--dim);font-siz
 <nav>
   <div class="wrap">
     <a href="#top" class="logo"><img src="zinrai.png" alt="ZiNRAi" class="zl"><span class="x">×</span><img src="pu-crest.png" alt="" class="pc"><span class="lk ph2">POWERHOUSE<small>UNIVERSITY</small></span></a>
-    <div class="links"><a href="#why">Why attend</a><a href="#tracks">What you'll learn</a><a href="#day">The day</a><a href="#calls">Road to Blueprint</a><a href="#tickets">Tickets</a><a href="#faq">FAQ</a></div>
+    <div class="links"><a href="#who">Who it's for</a><a href="#why">Why attend</a><a href="#tracks">What you'll learn</a><a href="#day">The day</a><a href="#calls">Road to Blueprint</a><a href="#tickets">Tickets</a><a href="#faq">FAQ</a></div>
     <a href="#tickets" class="btn btn-primary btn-sm nav-cta">Get tickets</a>
   </div>
 </nav>
@@ -340,6 +355,20 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--dim);font-siz
     <span>Trading System</span><i>✦</i><span class="o">Stocks &amp; Crypto</span><i>✦</i><span>AI Scaling</span><i>✦</i><span class="o">Entrepreneurship</span><i>✦</i><span>April 3 · Fort Worth</span><i>✦</i><span class="o">ZiNRAi × Powerhouse University</span><i>✦</i>
   </div></div>
 </header>
+
+<section class="who" id="who">
+  <div class="wrap center">
+    <div class="rv eyebrow">Who this is for</div>
+    <h2 class="rv display h2">The Blueprint is for you if you're…</h2>
+  </div>
+  <div class="wrap who-grid">
+    <div class="persona rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div><div class="tag2">01</div><h3>The stuck trader</h3><p>You've been trading for a while but still aren't consistently profitable.</p></div>
+    <div class="persona rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5c0-1.2 1.1-2 2.5-2s2.5.8 2.5 2-1.1 1.7-2.5 2-2.5.8-2.5 2 1.1 2 2.5 2 2.5-.8 2.5-2M12 6v1.5M12 16.5V18"/></svg></div><div class="tag2">02</div><h3>The curious investor</h3><p>You want to get into stocks and crypto but don't know where to start.</p></div>
+    <div class="persona rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div><div class="tag2">03</div><h3>The 9-to-5er</h3><p>You're ready to build income outside your job, and want to use AI to do it.</p></div>
+    <div class="persona rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="17" r="2.5"/><circle cx="19" cy="17" r="2.5"/><path d="M12 10v3M12 13l-5 2M12 13l5 2"/></svg></div><div class="tag2">04</div><h3>The entrepreneur</h3><p>You want to build something of your own, whether that's growing a business you already run or starting one online, and lead it to the next level.</p></div>
+  </div>
+  <div class="wrap"><p class="who-close rv">If even one of these is you, <span>this room was built for you.</span></p></div>
+</section>
 
 <section class="why" id="why">
   <svg class="chart-bg" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
