@@ -27,8 +27,18 @@ a{color:inherit;text-decoration:none}
 .urgent b{color:#fff}
 nav{position:sticky;top:0;z-index:50;background:rgba(3,7,15,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
-.logo{font-weight:600;letter-spacing:.38em;font-size:15px}
-.logo small{display:block;letter-spacing:.2em;font-size:9px;color:var(--dim);font-weight:500;margin-top:2px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.3em;font-size:13px;line-height:1}
+.logo .x{color:var(--cyan);letter-spacing:0;font-size:14px;font-weight:400}
+.logo .ph2{letter-spacing:.16em;font-size:12px}
+.logo small{display:block;letter-spacing:.24em;font-size:8px;color:var(--dim);font-weight:500;margin-top:3px}
+.hosts{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#cfe0f5;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+.logo .zl{height:13px;width:auto}
+.logo .pc{height:22px;width:auto;margin-right:-4px}
+.hosts span{font-size:11px}
+.hosts .hz{height:14px;width:auto}
+.hosts .hp{height:42px;width:auto;margin:-2px 0}
+.hosts{padding:10px 20px!important;border-radius:20px!important}
+.hosts b{color:#fff;letter-spacing:.2em}.hosts i{color:var(--cyan);font-style:normal}
 .links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
 .links a:hover{color:#fff}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;border-radius:999px;padding:14px 28px;font-size:15px;transition:transform .15s,box-shadow .2s;cursor:pointer;border:0}
@@ -223,6 +233,44 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--dim);font-siz
   .chart-bg path{stroke-dashoffset:0}.chart-bg .area{opacity:1}
 }
 
+
+/* ===== DRAFT additions ===== */
+.draftbar{position:fixed;top:0;left:0;right:0;z-index:100;background:#ffb020;color:#1a1200;text-align:center;font-weight:800;font-size:12px;letter-spacing:.08em;padding:6px}
+
+.calls{background:radial-gradient(ellipse 60% 60% at 90% 10%,rgba(31,139,255,.2),transparent 60%),#040b18;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.calls-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;margin-top:46px;align-items:start}
+.next{position:relative;border-radius:24px;padding:30px;background:linear-gradient(160deg,#0f2447,#081426);border:1px solid rgba(92,200,255,.45);box-shadow:0 30px 90px -30px var(--glow);overflow:hidden}
+.next::before{content:"";position:absolute;top:-80px;right:-80px;width:240px;height:240px;background:radial-gradient(circle,rgba(31,139,255,.45),transparent 70%)}
+.live-tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#7fffb2}
+.live-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:#7fffb2;animation:live 1.6s infinite}
+.spk{display:flex;gap:18px;align-items:center;margin:20px 0 16px}
+.spk .mono{width:86px;height:86px;font-size:28px;flex:none}
+.spk h3{font-size:24px;line-height:1.2}.spk p{color:var(--muted);font-size:14px}
+.ph{color:#ffcf70}
+.when{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 18px}
+.when span{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px}
+.series{display:grid;gap:10px;margin-top:22px}
+.srow{display:grid;grid-template-columns:90px 1fr auto;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.srow b{font-family:Oswald;font-size:18px;color:var(--cyan)}
+.srow small{color:var(--dim)}
+.form{border-radius:24px;padding:28px;background:var(--panel);border:1px solid var(--line)}
+.form h3{font-size:22px;margin-bottom:6px}.form>p{color:var(--muted);font-size:14px;margin-bottom:18px}
+.form label{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin:14px 0 6px}
+.form input{width:100%;background:#050c18;border:1px solid rgba(120,180,255,.25);border-radius:12px;color:#fff;padding:13px 14px;font:inherit;font-size:15px}
+.form input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(92,200,255,.2)}
+.form .btn{width:100%;margin-top:20px}
+.form .note{font-size:12px;color:var(--dim);margin-top:12px;text-align:center}
+.done{display:none;text-align:center}.done.on{display:block}
+.done .big{font-size:44px}
+.done a.btn{margin-top:12px}
+.err{color:#ff8a8a;font-size:13px;margin-top:10px;min-height:1em}
+/* checkout capture modal */
+.modal{position:fixed;inset:0;z-index:120;display:none;place-items:center;background:rgba(1,4,10,.78);backdrop-filter:blur(6px);padding:20px}
+.modal.on{display:grid}
+.modal .form{max-width:440px;width:100%;position:relative}
+.modal .x{position:absolute;top:12px;right:16px;background:none;border:0;color:var(--muted);font-size:26px;cursor:pointer}
+@media (max-width:900px){.calls-grid{grid-template-columns:1fr}.srow{grid-template-columns:70px 1fr}.srow .tag{display:none}}
+
 /* mobile buy bar */
 .mbar{display:none}
 @media (max-width:900px){
@@ -258,8 +306,8 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--dim);font-siz
 
 <nav>
   <div class="wrap">
-    <a href="#top" class="logo">ZiNRAi<small>UNIVERSITY</small></a>
-    <div class="links"><a href="#why">Why attend</a><a href="#tracks">What you'll learn</a><a href="#day">The day</a><a href="#tickets">Tickets</a><a href="#faq">FAQ</a></div>
+    <a href="#top" class="logo"><img src="zinrai.png" alt="ZiNRAi" class="zl"><span class="x">×</span><img src="pu-crest.png" alt="" class="pc"><span class="lk ph2">POWERHOUSE<small>UNIVERSITY</small></span></a>
+    <div class="links"><a href="#why">Why attend</a><a href="#tracks">What you'll learn</a><a href="#day">The day</a><a href="#calls">Speaker calls</a><a href="#tickets">Tickets</a><a href="#faq">FAQ</a></div>
     <a href="#tickets" class="btn btn-primary btn-sm nav-cta">Get tickets</a>
   </div>
 </nav>
@@ -284,11 +332,12 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--dim);font-siz
         <small>Secure checkout on Square</small>
       </div>
     </div>
+    <div style="text-align:center"><div class="hosts"><span>Presented by</span><img src="zinrai.png" alt="ZiNRAi" class="hz"><i>×</i><img src="pu-logo.png" alt="Powerhouse University" class="hp"></div></div>
     <div class="invite" id="invite"></div>
   </div>
   <div class="marquee" aria-hidden="true"><div class="mq-track">
-    <span>Trading System</span><i>✦</i><span class="o">Stocks &amp; Crypto</span><i>✦</i><span>AI Scaling</span><i>✦</i><span class="o">Entrepreneurship</span><i>✦</i><span>April 3 · Fort Worth</span><i>✦</i><span class="o">The Blueprint 2027</span><i>✦</i>
-    <span>Trading System</span><i>✦</i><span class="o">Stocks &amp; Crypto</span><i>✦</i><span>AI Scaling</span><i>✦</i><span class="o">Entrepreneurship</span><i>✦</i><span>April 3 · Fort Worth</span><i>✦</i><span class="o">The Blueprint 2027</span><i>✦</i>
+    <span>Trading System</span><i>✦</i><span class="o">Stocks &amp; Crypto</span><i>✦</i><span>AI Scaling</span><i>✦</i><span class="o">Entrepreneurship</span><i>✦</i><span>April 3 · Fort Worth</span><i>✦</i><span class="o">ZiNRAi × Powerhouse University</span><i>✦</i>
+    <span>Trading System</span><i>✦</i><span class="o">Stocks &amp; Crypto</span><i>✦</i><span>AI Scaling</span><i>✦</i><span class="o">Entrepreneurship</span><i>✦</i><span>April 3 · Fort Worth</span><i>✦</i><span class="o">ZiNRAi × Powerhouse University</span><i>✦</i>
   </div></div>
 </header>
 
@@ -362,6 +411,15 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--dim);font-siz
   </div>
 </section>
 
+<section class="calls" id="calls" style="padding:70px 0">
+  <div class="wrap center">
+    <div class="rv eyebrow">Free · The road to April 3</div>
+    <h2 class="rv display h2">Blueprint Speaker Calls</h2>
+    <p class="rv lead">Meet the speakers before the big day. One free live call a month with a Blueprint educator.</p>
+    <a href="calls.html" class="btn btn-primary rv calls-link" style="margin-top:28px">See the next call &amp; save your spot →</a>
+  </div>
+</section>
+
 <section class="tickets" id="tickets">
   <div class="wrap center">
     <div class="rv eyebrow">Tickets now available</div>
@@ -432,7 +490,20 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--dim);font-siz
   </div>
 </section>
 
-<footer>Hosted by PowerHouse LLC · ZiNRAi University · Educational event, not financial advice</footer>
+<div class="modal" id="buymodal" role="dialog" aria-modal="true" aria-labelledby="bm-h">
+  <div class="form">
+    <button class="x" id="bm-x" aria-label="Close">×</button>
+    <h3 id="bm-h">Almost there 🎟</h3>
+    <p>Tell us who you are so your ticket is credited to the person who invited you. Then you'll finish checkout on Square.</p>
+    <label for="bm-name">Full name</label><input id="bm-name" autocomplete="name">
+    <label for="bm-email">Email (use the same one at checkout)</label><input id="bm-email" type="email" autocomplete="email">
+    <label for="bm-by">Who invited you?</label><input id="bm-by">
+    <div class="err" id="bm-err"></div>
+    <button class="btn btn-primary" id="bm-go">Continue to checkout →</button>
+    <div class="note">Secure checkout on Square. All ticket sales are final.</div>
+  </div>
+</div>
+<footer>Presented by ZiNRAi &amp; Powerhouse University · Hosted by PowerHouse LLC · Educational event, not financial advice</footer>
 
 <div class="mbar"><span><b>The Blueprint</b> · Apr 3 · from $122</span><a href="https://zinraiuniversity.square.site/" class="btn btn-primary btn-sm buy" target="_blank" rel="noopener">Get tickets</a></div>
 
@@ -452,6 +523,7 @@ const SELLERS = {}; // add  "name": "square link"  per seller later
     const el = document.getElementById("invite");
     el.textContent = "🎟 You were invited by " + name;
     el.classList.add("on");
+    document.querySelectorAll("a.calls-link").forEach(a=>a.href="calls.html#ref-"+ref);
     const link = SELLERS[ref] || MAIN;
     document.querySelectorAll("a.buy").forEach(a=>a.href = link);
   }
@@ -544,6 +616,26 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     }
     requestAnimationFrame(loop);
   })();
+})();
+
+// ===== DRAFT: speaker call sign-up + checkout capture (not connected yet) =====
+(function(){
+  const $=id=>document.getElementById(id);
+  const refName=()=>{try{const r=localStorage.getItem("bp_ref");return r?r.split(/[-_]/).map(w=>w[0].toUpperCase()+w.slice(1)).join(" "):""}catch(e){return ""}};
+  const rn=refName(); if(rn){ $("bm-by").value=rn; }
+  const okEmail=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+  let dest="";
+  const close=()=>$("buymodal").classList.remove("on");
+  $("bm-x").addEventListener("click",close);
+  $("buymodal").addEventListener("click",e=>{ if(e.target.id==="buymodal") close(); });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
+  $("bm-go").addEventListener("click",()=>{
+    const n=$("bm-name").value.trim(), e=$("bm-email").value.trim();
+    if(!n) return $("bm-err").textContent="Please add your name.";
+    if(!okEmail(e)) return $("bm-err").textContent="Please add a valid email.";
+    // TODO: POST {name,email,by,ref} to the ticket-credit sheet, then redirect
+    close(); window.open(dest,"_blank","noopener");
+  });
 })();
 </script>
 </body>
