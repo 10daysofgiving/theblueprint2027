@@ -554,10 +554,10 @@ footer{border-top:1px solid var(--line);padding:30px 20px;color:var(--dim);font-
   <div class="form">
     <button class="x" id="bm-x" aria-label="Close">×</button>
     <h3 id="bm-h">Almost there 🎟</h3>
-    <p>Tell us who you are so your ticket is credited to the person who invited you. Then you'll finish checkout on Square.</p>
+    <p>Tell us who you are, then you'll finish checkout on Square.</p>
     <label for="bm-name">Full name</label><input id="bm-name" autocomplete="name">
     <label for="bm-email">Email (use the same one at checkout)</label><input id="bm-email" type="email" autocomplete="email">
-    <label for="bm-by">Who invited you?</label><input id="bm-by">
+    <input id="bm-by" type="hidden">
     <div class="err" id="bm-err"></div>
     <button class="btn btn-primary" id="bm-go">Continue to checkout →</button>
     <div class="note">Secure checkout on Square. All ticket sales are final. <a href="privacy.html" style="text-decoration:underline">Privacy</a></div>
