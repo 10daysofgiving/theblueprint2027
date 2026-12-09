@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partner Leaderboard · The Blueprint 2027</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#03070f;--panel:#0a1628;--line:rgba(120,180,255,.16);--blue:#1f8bff;--cyan:#5cc8ff;--text:#eef5ff;--muted:#9db2cc;--dim:#6d82a0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(31,139,255,.2),transparent 60%),var(--bg);color:var(--text);font-family:Poppins,system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:36px 18px 60px}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+h1{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;font-size:clamp(36px,8vw,56px);line-height:1;margin:8px 0 6px}
+.sub{color:var(--muted);font-size:14px}
+.board{margin-top:26px;display:grid;gap:10px}
+.row{display:grid;grid-template-columns:46px 1fr auto;gap:14px;align-items:center;padding:14px 18px;border-radius:16px;background:linear-gradient(180deg,#0c1b33,#081224);border:1px solid var(--line)}
+.row.top{border-color:rgba(92,200,255,.6);box-shadow:0 20px 50px -25px rgba(31,139,255,.8)}
+.rk{font-family:Oswald;font-size:26px;color:var(--cyan);text-align:center}
+.nm{font-weight:700;font-size:17px}
+.st{color:var(--dim);font-size:12.5px}
+.big{text-align:right}.big b{font-family:Oswald;font-size:30px;line-height:1;display:block}.big span{font-size:11px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.note{color:var(--dim);font-size:12px;margin-top:22px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">The Blueprint · April 3, 2027</div>
+  <h1>Partner Leaderboard</h1>
+  <div class="sub" id="upd">Loading…</div>
+  <div class="board" id="board"></div>
+  <p class="note">Paid tickets are confirmed against Square sales. "Started" counts guests who went to checkout through your link.</p>
+</div>
+<script>
+const API="https://script.google.com/macros/s/AKfycbxvK3W0jwIA-kijIZN8EdNHyP1m2Wir6MYctKvfUV5ji33XJvAdPmQ4JqWlxdKHcQotbw/exec";
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+fetch(API).then(r=>r.json()).then(d=>{
+  if(!d.ok) throw 0;
+  document.getElementById("upd").textContent="Updated "+d.updated+" CT";
+  document.getElementById("board").innerHTML=d.rows.map((r,i)=>`<div class="row${i<3&&r.paid>0?" top":""}"><div class="rk">${i+1}</div><div><div class="nm">${esc(r.partner)}</div><div class="st">${r.started} started · ${r.calls} call sign-ups</div></div><div class="big"><b>${r.paid}</b><span>Tickets</span></div></div>`).join("");
+}).catch(()=>{ document.getElementById("upd").textContent="Couldn't load the leaderboard. Refresh to try again."; });
+</script>
+</body>
+</html>

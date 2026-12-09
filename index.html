@@ -466,7 +466,7 @@ footer{border-top:1px solid var(--line);padding:30px 20px;color:var(--dim);font-
       <h3>General Admission</h3><div class="hours">9:00 AM – 3:00 PM</div>
       <div class="price"><sup>$</sup>122</div>
       <ul><li>Conference and main speaker sessions</li><li>Trading, business and financial education</li><li>General networking opportunities</li></ul>
-      <a href="https://square.link/u/dK2oAF5u" class="btn btn-ghost buy" target="_blank" rel="noopener">Get General · $122</a>
+      <a data-tier="general" href="https://square.link/u/dK2oAF5u" class="btn btn-ghost buy" target="_blank" rel="noopener">Get General · $122</a>
     </div>
     <div class="rv tk feat">
       <span class="ribbon">Most popular</span>
@@ -474,14 +474,14 @@ footer{border-top:1px solid var(--line);padding:30px 20px;color:var(--dim);font-
       <h3>VIP Admission</h3><div class="hours">9:00 AM – 6:00 PM · full day</div>
       <div class="price"><sup>$</sup>222</div>
       <ul><li>Everything in General Admission</li><li>Full-day conference access</li><li>Exclusive afternoon workshop</li><li>Lunch included</li><li>Extended networking opportunities</li></ul>
-      <a href="https://square.link/u/p3AuspMZ" class="btn btn-primary buy" target="_blank" rel="noopener">Get VIP · $222</a>
+      <a data-tier="vip" href="https://square.link/u/p3AuspMZ" class="btn btn-primary buy" target="_blank" rel="noopener">Get VIP · $222</a>
     </div>
     <div class="rv tk exec">
       <div class="art"><img src="t-exec.jpg" alt="Executive Access ticket" loading="lazy"></div>
       <h3>Executive Access</h3><div class="hours">Full day + Executive Dinner</div>
       <div class="price"><sup>$</sup>555</div>
       <ul><li>Everything in VIP Admission</li><li>Lunch &amp; dinner included</li><li>Exclusive post-conference Executive Dinner with speakers</li><li>Private networking with educators, founders and corporate leadership</li></ul>
-      <a href="https://square.link/u/izzAC2jJ" class="btn btn-primary buy" target="_blank" rel="noopener">Get Executive · $555</a>
+      <a data-tier="executive" href="https://square.link/u/izzAC2jJ" class="btn btn-primary buy" target="_blank" rel="noopener">Get Executive · $555</a>
       <div class="left">Strictly limited to 11 tickets</div>
     </div>
   </div>
@@ -650,22 +650,28 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   })();
 })();
 
-// ===== DRAFT: speaker call sign-up + checkout capture (not connected yet) =====
+// ===== ticket checkout: save who the guest is + who invited them, then open Square =====
+const API="https://script.google.com/macros/s/AKfycbxvK3W0jwIA-kijIZN8EdNHyP1m2Wir6MYctKvfUV5ji33XJvAdPmQ4JqWlxdKHcQotbw/exec";
 (function(){
   const $=id=>document.getElementById(id);
-  const refName=()=>{try{const r=localStorage.getItem("bp_ref");return r?r.split(/[-_]/).map(w=>w[0].toUpperCase()+w.slice(1)).join(" "):""}catch(e){return ""}};
-  const rn=refName(); if(rn){ $("bm-by").value=rn; }
+  let ref=""; try{ ref=localStorage.getItem("bp_ref")||""; }catch(e){}
+  const m=(location.hash||"").match(/^#ref-([a-z0-9_-]+)/i); if(m) ref=m[1].toLowerCase();
+  if(ref){ $("bm-by").value=ref.split(/[-_]/).map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(" "); }
   const okEmail=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
-  let dest="";
+  let dest="", tier="";
+  document.querySelectorAll("a.buy").forEach(a=>a.addEventListener("click",ev=>{
+    ev.preventDefault(); dest=a.href; tier=a.dataset.tier||""; $("bm-err").textContent="";
+    $("buymodal").classList.add("on"); setTimeout(()=>$("bm-name").focus(),50);
+  }));
   const close=()=>$("buymodal").classList.remove("on");
   $("bm-x").addEventListener("click",close);
   $("buymodal").addEventListener("click",e=>{ if(e.target.id==="buymodal") close(); });
   document.addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
   $("bm-go").addEventListener("click",()=>{
-    const n=$("bm-name").value.trim(), e=$("bm-email").value.trim();
+    const n=$("bm-name").value.trim(), e=$("bm-email").value.trim(), b=$("bm-by").value.trim();
     if(!n) return $("bm-err").textContent="Please add your name.";
     if(!okEmail(e)) return $("bm-err").textContent="Please add a valid email.";
-    // TODO: POST {name,email,by,ref} to the ticket-credit sheet, then redirect
+    try{ fetch(API,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"ticket",tier,name:n,email:e,by:b,ref})}); }catch(x){}
     close(); window.open(dest,"_blank","noopener");
   });
 })();

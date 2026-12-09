@@ -273,6 +273,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:12px;text-ali
 </div>
 
 <script>
+const API="https://script.google.com/macros/s/AKfycbxvK3W0jwIA-kijIZN8EdNHyP1m2Wir6MYctKvfUV5ji33XJvAdPmQ4JqWlxdKHcQotbw/exec";
 /* ===== Fill these in for each call ===== */
 const CALL = {
   speaker:"",   // "Mike Sotero"
@@ -333,7 +334,7 @@ $("go").addEventListener("click",()=>{
   if(!n) return $("err").textContent="Please add your name.";
   if(!okEmail(e)) return $("err").textContent="Please add a valid email.";
   if(!b) return $("err").textContent="Let us know who invited you.";
-  // TODO: POST {name,email,phone,by,ref,call:CALL.start} to the sign-up sheet
+  try{ fetch(API,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"call",name:n,email:e,phone:$("f-phone").value.trim(),by:b,ref:ref||"",call:CALL.start||"next call"})}); }catch(x){}
   $("hi").textContent="You're in, "+n.split(" ")[0]+"!";
   if(CALL.zoom){ $("zoom").href=CALL.zoom; $("zoom").target="_blank"; $("zoom").textContent="Join on Zoom"; }
   if(T){ const z=d=>d.toISOString().replace(/[-:]/g,"").replace(/\.\d+/,""); const end=new Date(T.getTime()+CALL.minutes*6e4);
