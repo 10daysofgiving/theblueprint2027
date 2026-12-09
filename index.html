@@ -318,6 +318,26 @@ footer{border-top:1px solid var(--line);padding:30px 20px;color:var(--dim);font-
   .unit{min-width:56px}.unit b{font-size:24px}
   .nav-cta{display:none}
 }
+
+/* educators as a swipeable deck */
+.edu-deck{position:relative;margin-top:40px}
+.edu-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:10px 4px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.edu-track::-webkit-scrollbar{display:none}
+.edu-card{flex:0 0 calc((100% - 54px)/4);scroll-snap-align:start;position:relative;text-align:center;padding:34px 18px 28px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(170deg,#0f2447,#071226);overflow:hidden;transition:transform .25s,border-color .25s}
+.edu-card::before{content:"";position:absolute;top:-70px;right:-70px;width:180px;height:180px;background:radial-gradient(circle,rgba(31,139,255,.4),transparent 70%)}
+.edu-card:hover{transform:translateY(-5px);border-color:rgba(92,200,255,.5)}
+.edu-n{position:absolute;top:14px;left:18px;font-family:Oswald;color:var(--dim);font-size:14px;letter-spacing:.1em}
+.edu-card .mono{width:96px;height:96px;font-size:36px;margin:6px auto 18px}
+.edu-spec{display:inline-block;white-space:nowrap;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(92,200,255,.45);background:rgba(31,139,255,.12);border-radius:999px;padding:6px 12px;margin-bottom:12px}
+.edu-card b{display:block;font-family:Oswald;text-transform:uppercase;font-size:22px;letter-spacing:.02em}
+.edu-card span{font-size:12px;color:var(--dim)}
+.deck-btn{position:absolute;top:50%;transform:translateY(-60%);z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgba(92,200,255,.45);background:rgba(3,7,15,.85);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.deck-btn.prev{left:-6px}.deck-btn.next{right:-6px}
+.edu-dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+.edu-dots i{width:8px;height:8px;border-radius:50%;background:rgba(120,180,255,.25);transition:width .25s,background .25s}
+.edu-dots i.on{width:22px;border-radius:999px;background:var(--cyan)}
+@media(max-width:900px){.edu-card{flex-basis:calc((100% - 18px)/2)}}
+@media(max-width:560px){.edu-card{flex-basis:82%}.deck-btn{display:none}}
 </style>
 </head>
 <body>
@@ -419,15 +439,20 @@ footer{border-top:1px solid var(--line);padding:30px 20px;color:var(--dim);font-
     <h2 class="rv display h2">Featured educators</h2>
     <p class="rv lead">Learn directly from ZiNRAi educators who bring decades of combined experience in trading and the financial markets. Full speaker releases are rolling out ahead of the event.</p>
   </div>
-  <div class="wrap edu-grid">
-    <div class="rv edu"><div class="mono">?</div><b>To be announced</b><span>Educator</span></div>
-    <div class="rv edu"><div class="mono">?</div><b>To be announced</b><span>Educator</span></div>
-    <div class="rv edu"><div class="mono">?</div><b>To be announced</b><span>Educator</span></div>
-    <div class="rv edu"><div class="mono">?</div><b>To be announced</b><span>Educator</span></div>
-    <div class="rv edu"><div class="mono">?</div><b>To be announced</b><span>Educator</span></div>
-    <div class="rv edu"><div class="mono">?</div><b>To be announced</b><span>Educator</span></div>
-    <div class="rv edu"><div class="mono">?</div><b>To be announced</b><span>Educator</span></div>
+  <div class="wrap edu-deck">
+    <button class="deck-btn prev" aria-label="Previous educator">‹</button>
+    <div class="edu-track" id="eduTrack">
+      <div class="edu-card"><div class="edu-n">01</div><div class="mono">?</div><div class="edu-spec">Crypto Educator</div><b>To be announced</b><span>Revealing soon</span></div>
+      <div class="edu-card"><div class="edu-n">02</div><div class="mono">?</div><div class="edu-spec">Forex Educator</div><b>To be announced</b><span>Revealing soon</span></div>
+      <div class="edu-card"><div class="edu-n">03</div><div class="mono">?</div><div class="edu-spec">Crypto &amp; Stocks Educator</div><b>To be announced</b><span>Revealing soon</span></div>
+      <div class="edu-card"><div class="edu-n">04</div><div class="mono">?</div><div class="edu-spec">Forex Educator</div><b>To be announced</b><span>Revealing soon</span></div>
+      <div class="edu-card"><div class="edu-n">05</div><div class="mono">?</div><div class="edu-spec">Forex Educator</div><b>To be announced</b><span>Revealing soon</span></div>
+      <div class="edu-card"><div class="edu-n">06</div><div class="mono">?</div><div class="edu-spec">Forex Educator</div><b>To be announced</b><span>Revealing soon</span></div>
+      <div class="edu-card"><div class="edu-n">07</div><div class="mono">?</div><div class="edu-spec">Stocks &amp; Options Educator</div><b>To be announced</b><span>Revealing soon</span></div>
+    </div>
+    <button class="deck-btn next" aria-label="Next educator">›</button>
   </div>
+  <div class="edu-dots" id="eduDots"></div>
   <p class="rv" style="text-align:center;margin-top:30px;color:var(--cyan);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:14px">Speakers will be announced very soon</p>
 </section>
 
@@ -675,6 +700,19 @@ const API="https://script.google.com/macros/s/AKfycbxvK3W0jwIA-kijIZN8EdNHyP1m2W
     try{ fetch(API,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"ticket",tier,name:n,email:e,by:b,ref})}); }catch(x){}
     close(); window.open(dest,"_blank","noopener");
   });
+})();
+
+// educator deck: arrows + dots
+(function(){
+  const t=document.getElementById("eduTrack"); if(!t) return;
+  const cards=[...t.children], dots=document.getElementById("eduDots");
+  dots.innerHTML=cards.map(()=>"<i></i>").join("");
+  const ds=[...dots.children];
+  const step=()=>cards[0].getBoundingClientRect().width+18;
+  document.querySelector(".deck-btn.prev").addEventListener("click",()=>t.scrollBy({left:-step()}));
+  document.querySelector(".deck-btn.next").addEventListener("click",()=>t.scrollBy({left:step()}));
+  const upd=()=>{ const i=Math.round(t.scrollLeft/step()); ds.forEach((d,k)=>d.classList.toggle("on",k===Math.min(i,ds.length-1))); };
+  t.addEventListener("scroll",()=>requestAnimationFrame(upd),{passive:true}); upd();
 })();
 </script>
 </body>
