@@ -557,6 +557,8 @@ footer{border-top:1px solid var(--line);padding:30px 20px;color:var(--dim);font-
     <p>We'll use this to send you conference updates and invites to exclusive calls before the event. Then you'll finish checkout on Square.</p>
     <label for="bm-name">Full name</label><input id="bm-name" autocomplete="name">
     <label for="bm-email">Email (use the same one at checkout)</label><input id="bm-email" type="email" autocomplete="email">
+    <label for="bm-phone">Mobile number (optional, for a text reminder)</label><input id="bm-phone" type="tel" autocomplete="tel" placeholder="(214) 555-0123">
+    <label style="display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.4;font-weight:400;margin-top:8px;cursor:pointer"><input id="bm-sms" type="checkbox" style="width:auto;margin-top:2px;flex:none"> <span>Text me reminders about my Blueprint 2027 ticket (up to 2 texts). Msg &amp; data rates may apply. Reply STOP to opt out. See our <a href="privacy.html" style="color:inherit;text-decoration:underline">Privacy</a> page.</span></label>
     <input id="bm-by" type="hidden">
     <div class="err" id="bm-err"></div>
     <button class="btn btn-primary" id="bm-go">Continue to checkout →</button>
@@ -697,7 +699,11 @@ const API="https://script.google.com/macros/s/AKfycbxvK3W0jwIA-kijIZN8EdNHyP1m2W
     const n=$("bm-name").value.trim(), e=$("bm-email").value.trim(), b=$("bm-by").value.trim();
     if(!n) return $("bm-err").textContent="Please add your name.";
     if(!okEmail(e)) return $("bm-err").textContent="Please add a valid email.";
-    try{ fetch(API,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"ticket",tier,name:n,email:e,by:b,ref})}); }catch(x){}
+    const pd=$("bm-phone").value.replace(/\D/g,"").replace(/^1(?=\d{10}$)/,""), sms=$("bm-sms").checked;
+    if(pd && pd.length!==10) return $("bm-err").textContent="Please add a valid 10-digit mobile number.";
+    if(pd && !sms) return $("bm-err").textContent="Check the box to get text reminders, or leave the number blank.";
+    const phone=(pd&&sms)?("+1"+pd):"";
+    try{ fetch(API,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"ticket",tier,name:n,email:e,phone,smsOk:!!phone,by:b,ref})}); }catch(x){}
     close(); window.open(dest,"_blank","noopener");
   });
 })();
