@@ -573,7 +573,10 @@ footer{border-top:1px solid var(--line);padding:30px 20px;color:var(--dim);font-
 const MAIN = "https://zinraiuniversity.square.site/";
 const SELLERS = {}; // add  "name": "square link"  per seller later
 
+const REFERRALS_ON = false; // partner referral links paused; set true to turn back on
+if(!REFERRALS_ON){ try{ localStorage.removeItem("bp_ref"); }catch(e){} }
 (function(){
+  if(!REFERRALS_ON) return;
   let ref = null;
   const m = (location.hash||"").match(/^#ref-([a-z0-9_-]+)/i);
   try{
@@ -682,8 +685,8 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const API="https://script.google.com/macros/s/AKfycbxvK3W0jwIA-kijIZN8EdNHyP1m2Wir6MYctKvfUV5ji33XJvAdPmQ4JqWlxdKHcQotbw/exec";
 (function(){
   const $=id=>document.getElementById(id);
-  let ref=""; try{ ref=localStorage.getItem("bp_ref")||""; }catch(e){}
-  const m=(location.hash||"").match(/^#ref-([a-z0-9_-]+)/i); if(m) ref=m[1].toLowerCase();
+  let ref=""; if(REFERRALS_ON){ try{ ref=localStorage.getItem("bp_ref")||""; }catch(e){}
+  const m=(location.hash||"").match(/^#ref-([a-z0-9_-]+)/i); if(m) ref=m[1].toLowerCase(); }
   if(ref){ $("bm-by").value=ref.split(/[-_]/).map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(" "); }
   const okEmail=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
   let dest="", tier="";
